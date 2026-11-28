@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>TOKEN RADAR</div>
+    <p class="tag">Which protocol is worth farming next — and what to do about it.</p>
+    <p class="meta" id="meta">Loading the snapshot…</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Board totals"></section>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button type="button" data-tab="pre" class="on">Still to come</button>
+    <button type="button" data-tab="live">Already trading</button>
+  </nav>
+  <section class="filters" id="filters" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search protocols">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <select id="scope" aria-label="Scope">
+      <option value="">Watchlist + early</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early only</option>
+    </select>
+    <select id="sort" aria-label="Sort by">
+      <option value="value">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day change</option>
+      <option value="age">Sort: age</option>
+      <option value="name">Sort: name</option>
+    </select>
+  </section>
+  <details class="model" id="modelbox">
+    <summary>How the implied value is worked out</summary>
+    <div id="modelbody"></div>
+  </details>
+  <section id="board" aria-live="polite"></section>
+  <section id="detail" hidden></section>
+</main>
+<footer class="wrap">
+  <p>Implied value is this entry's own model claim — it is not a prediction that a token
+  will launch, or when. A protocol on this board <strong>records no token</strong> in the
+  snapshot; that is the record, not proof it has none. Data: the sealed snapshot of
+  DefiLlama protocols, as of <span id="asof"></span>. Model <span id="mver"></span>.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
